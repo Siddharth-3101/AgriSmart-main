@@ -56,9 +56,23 @@ const Home = () => {
                 <h1 style={{color: "#b6b6b6ff"}}>Smart Agriculture for a Smarter Future</h1>
                 <p style={{color: "#838383ff"}}> Empowering farmers with AI, Weather Intelligence, Government Schemes and Crop Management. </p>
                 
-                <Link to={getStartedPath}>
-                <button className="heroButton"> Get Started </button>
-                </Link>
+                <div style={{ display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap", alignItems: "center" }}>
+                  <Link to={getStartedPath}>
+                    <button className="heroButton"> Get Started </button>
+                  </Link>
+                  <Link to="/status">
+                    <button
+                      className="heroButton"
+                      style={{
+                        background: "rgba(255, 255, 255, 0.16)",
+                        border: "1px solid rgba(255, 255, 255, 0.45)",
+                        backdropFilter: "blur(10px)",
+                      }}
+                    >
+                      ⚡ Wake Backend Services
+                    </button>
+                  </Link>
+                </div>
 
             </div>
         </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./components.css";
 
 const Footer = () => {
@@ -8,6 +9,12 @@ const Footer = () => {
 
             <p>
                 Empowering Farmers Through Smart Technology 🌱
+            </p>
+
+            <p>
+                <Link to="/status" style={{ color: "#bbf7d0", textDecoration: "underline", fontSize: "14px" }}>
+                    Backend Service Status &amp; Wake-Up
+                </Link>
             </p>
 
             <hr />

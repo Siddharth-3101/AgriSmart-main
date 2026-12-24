@@ -23,6 +23,7 @@ import FarmDetails from "./pages/FarmDetails";
 // Authentication Pages
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ServiceStatus from "./pages/ServiceStatus";
 
 // Officer Pages
 import OfficerDashboard from "./pages/OfficerDashboard";
@@ -271,6 +272,7 @@ function App() {
       <Routes>
         {/* ================= HOME ================= */}
         <Route path="/" element={<Home />} />
+        <Route path="/status" element={<ServiceStatus />} />
 
         {/* ================= AUTHENTICATION ================= */}
         <Route path="/login" element={<Login />} />

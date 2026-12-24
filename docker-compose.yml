@@ -1,0 +1,172 @@
+services:
+  # 1. User Service (Port 8081)
+  user-service:
+    build:
+      context: .
+      dockerfile: user-service/Dockerfile
+    container_name: agrismart-user-service
+    restart: unless-stopped
+    environment:
+      PORT: 8081
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - user_uploads:/app/storage/documents
+    networks:
+      - agrismart-net
+
+  # 2. Farm Service (Port 8082)
+  farm-service:
+    build:
+      context: .
+      dockerfile: farm-service/Dockerfile
+    container_name: agrismart-farm-service
+    restart: unless-stopped
+    environment:
+      PORT: 8082
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "127.0.0.1:8082:8082"
+    networks:
+      - agrismart-net
+
+  # 3. Crop Service (Port 8083)
+  crop-service:
+    build:
+      context: .
+      dockerfile: crop-service/Dockerfile
+    container_name: agrismart-crop-service
+    restart: unless-stopped
+    environment:
+      PORT: 8083
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      FARM_SERVICE_URL: http://farm-service:8082
+    ports:
+      - "127.0.0.1:8083:8083"
+    networks:
+      - agrismart-net
+
+  # 4. Weather Service (Port 8084)
+  weather-service:
+    build:
+      context: .
+      dockerfile: weather-service/Dockerfile
+    container_name: agrismart-weather-service
+    restart: unless-stopped
+    environment:
+      PORT: 8084
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
+      USER_SERVICE_URL: http://user-service:8081
+      FARM_SERVICE_URL: http://farm-service:8082
+    ports:
+      - "127.0.0.1:8084:8084"
+    networks:
+      - agrismart-net
+
+  # 5. Analytics Service (Port 8085)
+  analytics-service:
+    build:
+      context: .
+      dockerfile: analytics-service/Dockerfile
+    container_name: agrismart-analytics-service
+    restart: unless-stopped
+    environment:
+      PORT: 8085
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "127.0.0.1:8085:8085"
+    networks:
+      - agrismart-net
+
+  # 6. AI Fertilizer & Advisory Service (Port 8086)
+  ai-service:
+    build:
+      context: .
+      dockerfile: ai-service-fertilizer/Dockerfile
+    container_name: agrismart-ai-service
+    restart: unless-stopped
+    depends_on:
+      - user-service
+      - farm-service
+      - crop-service
+      - weather-service
+      - ml-service
+    environment:
+      PORT: 8086
+      USER_SERVICE_URL: http://user-service:8081
+      FARM_SERVICE_URL: http://farm-service:8082
+      CROP_SERVICE_URL: http://crop-service:8083
+      WEATHER_SERVICE_URL: http://weather-service:8084
+      PYTHON_AI_URL: http://ml-service:8000
+    ports:
+      - "127.0.0.1:8086:8086"
+    networks:
+      - agrismart-net
+
+  # 7. Python ML Crop Recommendation & Multimodel Service (Port 8000)
+  ml-service:
+    build:
+      context: .
+      dockerfile: agrismart-ml-service/Dockerfile
+    container_name: agrismart-ml-service
+    restart: unless-stopped
+    environment:
+      PORT: 8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - agrismart-net
+
+  # Optional automatic HTTPS reverse proxy for VM deployment (Oracle Cloud, etc.)
+  # Start with: docker compose --profile https up -d --build
+  caddy:
+    image: caddy:2-alpine
+    container_name: agrismart-caddy
+    profiles: ["https"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-api.yourdomain.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - user-service
+      - farm-service
+      - crop-service
+      - weather-service
+      - analytics-service
+      - ai-service
+      - ml-service
+    networks:
+      - agrismart-net
+
+volumes:
+  user_uploads:
+  caddy_data:
+  caddy_config:
+
+networks:
+  agrismart-net:
+    driver: bridge

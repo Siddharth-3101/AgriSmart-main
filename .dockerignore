@@ -1,0 +1,24 @@
+# Exclude non-backend and generated directories from Docker build context
+.git
+.settings
+logs
+maven
+storage
+catboost_info
+report-30
+team-15
+frontend
+admin included frontend
+ai-service(fertilizer)
+**/target
+**/venv
+**/.venv
+**/node_modules
+**/__pycache__
+*.zip
+*.log
+*.md
+*.ps1
+.env
+.env.*
+!.env.example

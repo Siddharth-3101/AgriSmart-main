@@ -8,6 +8,7 @@ import com.agrismart.crop.entity.CropStatus;
 import com.agrismart.crop.exception.BadRequestException;
 import com.agrismart.crop.exception.ResourceNotFoundException;
 import com.agrismart.crop.repository.CropRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -28,12 +29,15 @@ public class CropService {
     private final CropRepository cropRepository;
     private final RestClient.Builder restClientBuilder;
 
+    @Value("${farm.service.url:http://localhost:8082}")
+    private String farmServiceUrl;
+
     public CropService(CropRepository cropRepository, RestClient.Builder restClientBuilder) {
         this.cropRepository = cropRepository;
         this.restClientBuilder = restClientBuilder;
     }
     private RestClient getFarmRestClient() {
-        return restClientBuilder.baseUrl("http://localhost:8082").build();
+        return restClientBuilder.baseUrl(farmServiceUrl).build();
     }
 
     private FarmResponse verifyAndGetFarm(Long farmId, String jwtToken) {

@@ -37,13 +37,19 @@ public class WeatherService {
     @Value("${twilio.phone_number:}")
     private String twilioPhoneNumber;
 
+    @Value("${farm.service.url:http://localhost:8082}")
+    private String farmServiceUrl;
+
+    @Value("${user.service.url:http://localhost:8081}")
+    private String userServiceUrl;
+
     public WeatherService(WeatherHistoryRepository weatherHistoryRepository, RestClient.Builder restClientBuilder) {
         this.weatherHistoryRepository = weatherHistoryRepository;
         this.restClientBuilder = restClientBuilder;
     }
 
     private RestClient getFarmRestClient() {
-        return restClientBuilder.baseUrl("http://localhost:8082").build();
+        return restClientBuilder.baseUrl(farmServiceUrl).build();
     }
 
     private FarmResponse fetchFarmDetails(Long farmId, String jwtToken) {
@@ -61,7 +67,7 @@ public class WeatherService {
 
     private UserResponse fetchUserDetails(Long userId, String jwtToken) {
         try {
-            RestClient userClient = restClientBuilder.baseUrl("http://localhost:8081").build();
+            RestClient userClient = restClientBuilder.baseUrl(userServiceUrl).build();
             return userClient.get()
                     .uri("/api/users/{id}", userId)
                     .header("Authorization", "Bearer " + jwtToken)

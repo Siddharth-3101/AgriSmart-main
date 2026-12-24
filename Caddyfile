@@ -1,0 +1,43 @@
+# Automatic HTTPS reverse proxy for all 7 AgriSmart backend services.
+# Set DOMAIN in .env and point DNS A record to your VM's public IP.
+#
+# Vercel frontend env vars when using this Caddyfile:
+#   VITE_USER_API=https://YOUR_DOMAIN/user
+#   VITE_FARM_API=https://YOUR_DOMAIN/farm
+#   VITE_CROP_API=https://YOUR_DOMAIN/crop
+#   VITE_WEATHER_API=https://YOUR_DOMAIN/weather
+#   VITE_ANALYTICS_API=https://YOUR_DOMAIN/analytics
+#   VITE_AI_API=https://YOUR_DOMAIN/ai
+#   VITE_ML_API=https://YOUR_DOMAIN/ml
+
+{$DOMAIN} {
+	handle_path /user/* {
+		reverse_proxy user-service:8081
+	}
+
+	handle_path /farm/* {
+		reverse_proxy farm-service:8082
+	}
+
+	handle_path /crop/* {
+		reverse_proxy crop-service:8083
+	}
+
+	handle_path /weather/* {
+		reverse_proxy weather-service:8084
+	}
+
+	handle_path /analytics/* {
+		reverse_proxy analytics-service:8085
+	}
+
+	handle_path /ai/* {
+		reverse_proxy ai-service:8086
+	}
+
+	handle_path /ml/* {
+		reverse_proxy ml-service:8000
+	}
+
+	respond "AgriSmart Backend Gateway OK" 200
+}

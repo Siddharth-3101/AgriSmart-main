@@ -52,6 +52,8 @@ services:
         value: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
       - key: GEMINI_API_KEY
         sync: false
+      - key: FARM_SERVICE_URL
+        value: https://agrismart-farm-service.onrender.com
 
   # 4. Weather Service
   - type: web
@@ -71,6 +73,10 @@ services:
         value: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
       - key: OPENWEATHER_API_KEY
         sync: false
+      - key: FARM_SERVICE_URL
+        value: https://agrismart-farm-service.onrender.com
+      - key: USER_SERVICE_URL
+        value: https://agrismart-user-service.onrender.com
 
   # 5. Analytics Service
   - type: web
@@ -98,13 +104,15 @@ services:
     plan: free
     envVars:
       - key: FARM_SERVICE_URL
-        sync: false
+        value: https://agrismart-farm-service.onrender.com
       - key: CROP_SERVICE_URL
-        sync: false
+        value: https://agrismart-crop-service.onrender.com
       - key: WEATHER_SERVICE_URL
-        sync: false
+        value: https://agrismart-weather-service.onrender.com
       - key: USER_SERVICE_URL
-        sync: false
+        value: https://agrismart-user-service.onrender.com
+      - key: PYTHON_AI_URL
+        value: https://agrismart-ml-service-g2yt.onrender.com
 
   # 7. Python ML Crop Recommendation Service
   - type: web

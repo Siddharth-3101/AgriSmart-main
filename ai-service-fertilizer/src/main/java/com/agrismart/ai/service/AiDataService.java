@@ -5,6 +5,7 @@ import com.agrismart.ai.dto.FarmData;
 import com.agrismart.ai.dto.SoilHealthData;
 import com.agrismart.ai.dto.WeatherData;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -16,6 +17,18 @@ import org.springframework.web.client.RestTemplate;
 public class AiDataService {
 
     private final RestTemplate restTemplate;
+
+    @Value("${farm.service.url:http://localhost:8082}")
+    private String farmServiceUrl;
+
+    @Value("${crop.service.url:http://localhost:8083}")
+    private String cropServiceUrl;
+
+    @Value("${weather.service.url:http://localhost:8084}")
+    private String weatherServiceUrl;
+
+    @Value("${user.service.url:http://localhost:8081}")
+    private String userServiceUrl;
 
     public AiDataService(RestTemplate restTemplate) {
         this.restTemplate = restTemplate;
@@ -34,7 +47,7 @@ public class AiDataService {
         try {
             HttpEntity<Void> entity = new HttpEntity<>(buildAuthHeaders(token));
             ResponseEntity<FarmData> response = restTemplate.exchange(
-                    "http://localhost:8082/api/farms/" + farmId,
+                    farmServiceUrl + "/api/farms/" + farmId,
                     HttpMethod.GET,
                     entity,
                     FarmData.class
@@ -50,7 +63,7 @@ public class AiDataService {
         try {
             HttpEntity<Void> entity = new HttpEntity<>(buildAuthHeaders(token));
             ResponseEntity<CropData> response = restTemplate.exchange(
-                    "http://localhost:8083/api/crops/" + cropId,
+                    cropServiceUrl + "/api/crops/" + cropId,
                     HttpMethod.GET,
                     entity,
                     CropData.class
@@ -66,7 +79,7 @@ public class AiDataService {
         try {
             HttpEntity<Void> entity = new HttpEntity<>(buildAuthHeaders(token));
             ResponseEntity<WeatherData> response = restTemplate.exchange(
-                    "http://localhost:8084/api/weather/current?farmId=" + farmId,
+                    weatherServiceUrl + "/api/weather/current?farmId=" + farmId,
                     HttpMethod.GET,
                     entity,
                     WeatherData.class
@@ -82,7 +95,7 @@ public class AiDataService {
         try {
             HttpEntity<Void> entity = new HttpEntity<>(buildAuthHeaders(token));
             ResponseEntity<SoilHealthData> response = restTemplate.exchange(
-                    "http://localhost:8081/api/users/soil-health",
+                    userServiceUrl + "/api/users/soil-health",
                     HttpMethod.GET,
                     entity,
                     SoilHealthData.class

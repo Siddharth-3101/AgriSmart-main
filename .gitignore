@@ -31,3 +31,8 @@ logs/
 # Local upload storage
 storage/
 
+# Environment variables (keep secrets out of Git)
+.env
+.env.local
+
+

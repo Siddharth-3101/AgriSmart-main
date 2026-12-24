@@ -4,6 +4,7 @@ public class AiRecommendationRequest {
 
     private Long farmId;
     private Long cropId;
+    private String cropName;
 
     public Long getFarmId() {
         return farmId;
@@ -19,5 +20,13 @@ public class AiRecommendationRequest {
 
     public void setCropId(Long cropId) {
         this.cropId = cropId;
+    }
+
+    public String getCropName() {
+        return cropName;
+    }
+
+    public void setCropName(String cropName) {
+        this.cropName = cropName;
     }
 }

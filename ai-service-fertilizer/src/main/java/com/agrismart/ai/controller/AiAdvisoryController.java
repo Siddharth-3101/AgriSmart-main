@@ -1,7 +1,10 @@
 package com.agrismart.ai.controller;
 
+import java.util.Map;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -32,11 +35,21 @@ public class AiAdvisoryController {
         return ResponseEntity.ok(response);
     }
 
-    @org.springframework.web.bind.annotation.GetMapping("/health")
+    @PostMapping("/integrated-advisory")
+    public ResponseEntity<Map<String, Object>> getIntegratedAdvisory(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @RequestBody AiRecommendationRequest request
+    ) {
+        Map<String, Object> response = aiAdvisoryService.generateIntegratedAdvisory(request, authHeader);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/health")
     public ResponseEntity<java.util.Map<String, Object>> healthCheck() {
         java.util.Map<String, Object> map = new java.util.HashMap<>();
-        map.put("service", "AI Service");
+        map.put("service", "AI Service (Spring Boot Gateway)");
         map.put("status", "UP");
+        map.put("version", "2.0.0-multimodel");
         map.put("timestamp", System.currentTimeMillis());
         return ResponseEntity.ok(map);
     }

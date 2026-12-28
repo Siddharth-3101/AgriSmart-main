@@ -12,7 +12,7 @@ const SERVICES = [
   { key: "weather", name: "Weather Service", url: `${API.WEATHER}/v3/api-docs`, baseUrl: API.WEATHER },
   { key: "analytics", name: "Analytics Service", url: `${API.ANALYTICS}/v3/api-docs`, baseUrl: API.ANALYTICS },
   { key: "ai", name: "AI Advisory Service", url: `${API.AI}/api/ai/health`, baseUrl: API.AI },
-  { key: "ml", name: "ML Crop Service", url: `${API.ML}/health`, baseUrl: API.ML },
+  { key: "ml", name: "ML Crop Service", url: `${API.ML}/docs`, baseUrl: API.ML },
 ];
 
 const ServiceStatus = () => {

@@ -178,7 +178,7 @@
  =========================== */
 .explore{
    position: relative;
-    background-image: url("../assets/farmbg.png") center top/cover no-repeat;
+    background-image: url("../assets/farmbg.webp");
     background-size: cover;
     background-position:50% 10%;
     background-repeat:no-repeat;

@@ -199,6 +199,20 @@ function Register() {
               />
             </div>
 
+            {/* Role */}
+            <div className="input-box">
+              <select
+                name="role"
+                value={formData.role}
+                onChange={handleChange}
+                required
+              >
+                <option value="">Platform Role</option>
+                <option value="Farmer">Farmer</option>
+                <option value="Agriculture Officer">Agriculture Officer</option>
+              </select>
+            </div>
+
             {/* Password */}
             <div className="input-box">
               <FaLock className="input-icon" />
@@ -235,20 +249,6 @@ function Register() {
               >
                 {showConfirm ? <FaEyeSlash /> : <FaEye />}
               </span>
-            </div>
-
-            {/* Role */}
-            <div className="input-box">
-              <select
-                name="role"
-                value={formData.role}
-                onChange={handleChange}
-                required
-              >
-                <option value="">Platform Role</option>
-                <option value="Farmer">Farmer</option>
-                <option value="Agriculture Officer">Agriculture Officer</option>
-              </select>
             </div>
 
             {/* State */}

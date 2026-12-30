@@ -35,4 +35,8 @@ storage/
 .env
 .env.local
 
+# SSH private keys (keep secrets out of Git)
+*.pem
+agrismart-vm_key.pem
+
 

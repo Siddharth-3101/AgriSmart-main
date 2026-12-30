@@ -23,6 +23,7 @@ import FarmDetails from "./pages/FarmDetails";
 // Authentication Pages
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
 import ServiceStatus from "./pages/ServiceStatus";
 
 // Officer Pages
@@ -277,6 +278,7 @@ function App() {
         {/* ================= AUTHENTICATION ================= */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
 
         {/* ================= FARMER ================= */}
         <Route path="/dashboard" element={<RequireAuth allowedRoles={['FARMER']}><Dashboard /></RequireAuth>} />

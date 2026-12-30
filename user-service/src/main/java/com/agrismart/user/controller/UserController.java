@@ -2,6 +2,7 @@ package com.agrismart.user.controller;
 
 import com.agrismart.user.dto.*;
 import com.agrismart.user.service.UserService;
+import com.agrismart.user.service.PasswordResetService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -22,9 +23,11 @@ import java.util.HashMap;
 public class UserController {
 
     private final UserService userService;
+    private final PasswordResetService passwordResetService;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, PasswordResetService passwordResetService) {
         this.userService = userService;
+        this.passwordResetService = passwordResetService;
     }
 
     @PostMapping("/register")
@@ -37,6 +40,24 @@ public class UserController {
     @Operation(summary = "User authentication", description = "Login with email and password to receive a JWT access token")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(userService.login(request));
+    }
+
+    @PostMapping("/forgot-password")
+    @Operation(summary = "Send password reset code", description = "Send a 6-digit verification code to the user's email via Google SMTP")
+    public ResponseEntity<Map<String, String>> forgotPassword(@RequestBody Map<String, String> body) {
+        passwordResetService.sendResetCode(body.get("email"));
+        Map<String, String> resp = new HashMap<>();
+        resp.put("message", "If an account exists for that email, a 6-digit verification code has been sent.");
+        return ResponseEntity.ok(resp);
+    }
+
+    @PostMapping("/reset-password")
+    @Operation(summary = "Verify code and reset password", description = "Verify the 6-digit email code and update the user's password")
+    public ResponseEntity<Map<String, String>> resetPassword(@RequestBody Map<String, String> body) {
+        passwordResetService.resetPassword(body.get("email"), body.get("code"), body.get("newPassword"));
+        Map<String, String> resp = new HashMap<>();
+        resp.put("message", "Password has been reset successfully. You can now log in.");
+        return ResponseEntity.ok(resp);
     }
 
     @GetMapping("/profile")
